@@ -17,6 +17,7 @@ from torch.utils.cpp_extension import (
 )
 
 from . import env as jit_env
+from security import safe_command
 
 
 def _get_glibcxx_abi_build_flags() -> List[str]:
@@ -196,8 +197,7 @@ def run_ninja(workdir: Path, ninja_file: Path, verbose: bool) -> None:
     sys.stdout.flush()
     sys.stderr.flush()
     try:
-        subprocess.run(
-            command,
+        safe_command.run(subprocess.run, command,
             stdout=None if verbose else subprocess.PIPE,
             stderr=subprocess.STDOUT,
             cwd=str(workdir.resolve()),

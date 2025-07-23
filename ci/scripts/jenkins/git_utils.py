@@ -24,6 +24,7 @@ import re
 import subprocess
 from typing import Any, Dict, List, Optional, Tuple
 from urllib import error, request
+from security import safe_command
 
 DRY_RUN = object()
 
@@ -196,7 +197,7 @@ def parse_remote(remote: str) -> Tuple[str, str]:
 def git(command, **kwargs):
     command = ["git"] + command
     logging.info(f"Running {command}")
-    proc = subprocess.run(command, stdout=subprocess.PIPE, encoding="utf-8", **kwargs)
+    proc = safe_command.run(subprocess.run, command, stdout=subprocess.PIPE, encoding="utf-8", **kwargs)
     if proc.returncode != 0:
         raise RuntimeError(f"Command failed {command}:\nstdout:\n{proc.stdout}")
     return proc.stdout.strip()
