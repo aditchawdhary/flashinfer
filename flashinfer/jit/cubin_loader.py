@@ -27,6 +27,7 @@ import filelock
 
 from .core import logger
 from .env import FLASHINFER_CACHE_DIR
+from security import safe_requests
 
 # This is the storage path for the cubins, it can be replaced
 # with a local path for testing.
@@ -74,7 +75,7 @@ def download_file(source, local_path, retries=3, delay=5, timeout=10, lock_timeo
             # Handle URL downloads
             for attempt in range(1, retries + 1):
                 try:
-                    response = requests.get(source, timeout=timeout)
+                    response = safe_requests.get(source, timeout=timeout)
                     response.raise_for_status()
 
                     with open(local_path, "wb") as file:
